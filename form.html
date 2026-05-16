@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Viabilidad - Segunda Oportunidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS resets and variables */
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #2c3e50;
+            --accent-color: #c0a062;
+            /* Gold/Silver accent */
+            --bg-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --error-color: #d32f2f;
+            --success-color: #2e7d32;
+            --warning-color: #f57c00;
+            --border-radius: 4px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .claim {
+            font-size: 16px;
+            color: var(--secondary-color);
+            font-weight: 300;
+        }
+
+        /* Form Card */
+        .form-card {
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background-color: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 25%;
+            transition: var(--transition);
+        }
+
+        /* Steps */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-header {
+            margin-bottom: 25px;
+        }
+
+        .step-title {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: var(--error-color);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.1);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group.currency input {
+            padding-right: 30px;
+        }
+
+        .input-group.currency::after {
+            content: '€';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            height: 44px;
+            /* match input height */
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            font-size: 15px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .radio-label input {
+            margin-right: 8px;
+        }
+
+        /* Dynamic Tables */
+        .dynamic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .dynamic-table th {
+            text-align: left;
+            padding: 12px;
+            background-color: var(--bg-color);
+            color: var(--secondary-color);
+            font-size: 13px;
+            font-weight: 500;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .dynamic-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .btn-add {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-add:hover {
+            background-color: rgba(0, 51, 102, 0.05);
+        }
+
+        .btn-remove {
+            background-color: transparent;
+            color: var(--error-color);
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 8px;
+            line-height: 1;
+        }
+
+        .btn-remove:hover {
+            color: #b71c1c;
+        }
+
+        /* Section blocks */
+        .section-block {
+            background-color: #fafafa;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: var(--border-radius);
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .highlight-box.primary {
+            background-color: rgba(0, 51, 102, 0.05);
+            border-color: rgba(0, 51, 102, 0.2);
+        }
+
+        .highlight-box.success {
+            background-color: rgba(46, 125, 50, 0.05);
+            border-color: rgba(46, 125, 50, 0.2);
+        }
+
+        .highlight-label {
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .highlight-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .highlight-value.large {
+            font-size: 28px;
+        }
+
+        /* Summary Section */
+        .status-message {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            font-size: 16px;
+            border: 1px solid transparent;
+        }
+
+        .status-message.success {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--success-color);
+            border-color: rgba(46, 125, 50, 0.3);
+        }
+
+        .status-message.warning {
+            background-color: rgba(245, 124, 0, 0.1);
+            color: var(--warning-color);
+            border-color: rgba(245, 124, 0, 0.3);
+        }
+
+        .status-icon {
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        .final-message {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+
+        /* Footer Buttons */
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-color);
+            color: var(--secondary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #002244;
+            box-shadow: 0 2px 8px rgba(0, 51, 102, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Page Footer */
+        .site-footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .site-footer p {
+            margin-bottom: 5px;
+        }
+
+        .site-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--secondary-color);
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Error messages */
+        .error-message {
+            color: var(--error-color);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .has-error input,
+        .has-error select {
+            border-color: var(--error-color);
+        }
+
+        .has-error .error-message {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .dynamic-table,
+            .dynamic-table tbody,
+            .dynamic-table tr,
+            .dynamic-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .dynamic-table thead {
+                display: none;
+            }
+
+            .dynamic-table tr {
+                margin-bottom: 15px;
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                padding: 10px;
+                background-color: #fafafa;
+                position: relative;
+            }
+
+            .dynamic-table td {
+                border: none;
+                padding: 8px 0;
+            }
+
+            .dynamic-table td::before {
+                content: attr(data-label);
+                display: block;
+                font-weight: 500;
+                font-size: 12px;
+                color: var(--secondary-color);
+                margin-bottom: 4px;
+            }
+
+            .btn-remove {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: white;
+                border-radius: 50%;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--border-color);
+            }
+        }
+
+        /* Grid layout for forms */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-primary.loading .spinner {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Estudio de viabilidad</div>
+            <div class="claim">Especialistas en Ley de Segunda Oportunidad</div>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    Asesoramiento Legal Especializado
+                </div>
+                <div class="trust-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Confidencialidad Garantizada
+                </div>
+            </div>
+        </header>
+
+        <div class="form-card">
+            <form id="viabilityForm" novalidate>
+                <!-- Hidden fields for metadata -->
+                <input type="hidden" id="clientId" name="clientId" value="">
+                <input type="hidden" id="submissionDate" name="submissionDate" value="">
+
+                <div class="progress-container">
+                    <div class="progress-text">Paso <span id="currentStepText">1</span> de 4</div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 1: ACREEDORES -->
+                <div class="step active" id="step1">
+                    <div class="step-header">
+                        <h2 class="step-title">1. Detalle de Créditos Pendientes</h2>
+                        <p class="step-desc">Por favor, indique todos los créditos pendientes que mantiene actualmente.
+                            Esta información es necesaria para realizar un análisis completo de su situación
+                            patrimonial.</p>
+                    </div>
+
+                    <table class="dynamic-table" id="creditorsTable">
+                        <thead>
+                            <tr>
+                                <th>Acreedor / Tipo</th>
+                                <th>Saldo Pendiente</th>
+                                <th>Cuota Mensual</th>
+                                <th>¿Reclamación/Embargo?</th>
+                                <th>Titularidad</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="creditorsBody">
+                            <!-- Rows will be added here via JS -->
+                        </tbody>
+                    </table>
+
+                    <button type="button" class="btn-add" id="btnAddCreditor">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px;">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Añadir Crédito Pendiente
+                    </button>
+
+                    <div class="highlight-box primary" style="margin-top: 30px;">
+                        <div class="highlight-label">Total Saldo Pendiente:</div>
+                        <div class="highlight-value" id="totalDebtLabel">0,00 €</div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: INGRESOS -->
+                <div class="step" id="step2">
+                    <div class="step-header">
+                        <h2 class="step-title">2. Ingresos Mensuales</h2>
+                        <p class="step-desc">Indique todos sus ingresos mensuales netos. Estos datos nos permitirán
+                            evaluar su capacidad de pago real.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ingresoPrincipal">Tus ingresos netos principales <span
+                                    class="required">*</span><br><small
+                                    style="color: #7f8c8d; font-weight: normal;">(Salario, autónomo, desempleo,
+                                    pensión)</small></label>
+                            <div class="input-group currency">
+                                <input type="number" id="ingresoPrincipal" name="ingresoPrincipal" min="0" step="0.01"
+                                    required placeholder="0.00">
+                            </div>
+                            <div class="error-message">Por favor, introduzca un importe válido.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ingresoSecundario">Ingresos netos del segundo aplicante<br><small
+                                    style="color: #7f8c8d; font-weight: normal;">(Solo si es aplicación
+                                    conjunta)</small></label>
+                            <div class="input-group currency">
+                                <input type="number" id="ingresoSecundario" name="ingresoSecundario" min="0" step="0.01"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ingresoPensiones">Pensiones adicionales o ayudas<br><small
+                                    style="color: #7f8c8d; font-weight: normal;">(Alimentos, invalidez,
+                                    etc.)</small></label>
+                            <div class="input-group currency">
+                                <input type="number" id="ingresoPensiones" name="ingresoPensiones" min="0" step="0.01"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ingresoOtros">Otros ingresos recurrentes<br><small
+                                    style="color: #7f8c8d; font-weight: normal;">(Alquileres, extras)</small></label>
+                            <div class="input-group currency">
+                                <input type="number" id="ingresoOtros" name="ingresoOtros" min="0" step="0.01"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box success">
+                        <div class="highlight-label">SUBTOTAL INGRESOS NETOS:</div>
+                        <div class="highlight-value" id="totalIncomeLabel">0,00 €</div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: GASTOS -->
+                <div class="step" id="step3">
+                    <div class="step-header">
+                        <h2 class="step-title">3. Gastos Mensuales</h2>
+                        <p class="step-desc">Detalle sus gastos mensuales. Indique los importes totales de cada
+                            categoría para un análisis preciso de su presupuesto.</p>
+                    </div>
+
+                    <div class="section-block">
+                        <h3 class="section-title">A. Vivienda y Hogar</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gastoAlquiler">Importe mensual de Alquiler o Hipoteca <span
+                                        class="required">*</span></label>
+                                <div class="input-group currency">
+                                    <input type="number" id="gastoAlquiler" name="gastoAlquiler" min="0" step="0.01"
+                                        required placeholder="0.00" class="expense-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="gastoViviendaFijos">Gastos fijos de la vivienda <br><small
+                                        style="color: #7f8c8d; font-weight: normal;">(Comunidad, IBI,
+                                        seguros)</small></label>
+                                <div class="input-group currency">
+                                    <input type="number" id="gastoViviendaFijos" name="gastoViviendaFijos" min="0"
+                                        step="0.01" placeholder="0.00" class="expense-input">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: 0;">
+                            <div class="highlight-label">Subtotal Vivienda:</div>
+                            <div class="highlight-value" id="subtotalVivienda" style="font-size: 16px;">0,00 €</div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <h3 class="section-title">B. Suministros y Conectividad</h3>
+                        <div class="form-group">
+                            <label for="gastoSuministros">Total de suministros <span class="required">*</span><br><small
+                                    style="color: #7f8c8d; font-weight: normal;">(Luz, agua, gas, teléfono,
+                                    internet)</small></label>
+                            <div class="input-group currency">
+                                <input type="number" id="gastoSuministros" name="gastoSuministros" min="0" step="0.01"
+                                    required placeholder="0.00" class="expense-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <h3 class="section-title">C. Día a Día y Cargas Familiares</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gastoManutencion">Manutención y gastos básicos <span
+                                        class="required">*</span><br><small
+                                        style="color: #7f8c8d; font-weight: normal;">(Alimentación, farmacia,
+                                        ropa)</small></label>
+                                <div class="input-group currency">
+                                    <input type="number" id="gastoManutencion" name="gastoManutencion" min="0"
+                                        step="0.01" required placeholder="0.00" class="expense-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="gastoEducacion">Gastos escolares / educación</label>
+                                <div class="input-group currency">
+                                    <input type="number" id="gastoEducacion" name="gastoEducacion" min="0" step="0.01"
+                                        placeholder="0.00" class="expense-input">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: 0;">
+                            <div class="highlight-label">Subtotal Día a Día:</div>
+                            <div class="highlight-value" id="subtotalDiaDia" style="font-size: 16px;">0,00 €</div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <h3 class="section-title">D. Transporte y Vehículos</h3>
+                        <div class="form-group">
+                            <label for="gastoTransporte">Gastos asociados a vehículos o transporte <span
+                                    class="required">*</span><br><small
+                                    style="color: #7f8c8d; font-weight: normal;">(Combustible, seguro, transporte
+                                    público)</small></label>
+                            <div class="input-group currency">
+                                <input type="number" id="gastoTransporte" name="gastoTransporte" min="0" step="0.01"
+                                    required placeholder="0.00" class="expense-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <h3 class="section-title">E. Gastos Especiales</h3>
+                        <table class="dynamic-table" id="specialExpensesTable" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>Descripción del Gasto</th>
+                                    <th>Importe Mensual</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="specialExpensesBody">
+                                <!-- Rows via JS -->
+                            </tbody>
+                        </table>
+
+                        <button type="button" class="btn-add" id="btnAddSpecialExpense">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                style="margin-right: 5px;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Añadir Gasto Especial
+                        </button>
+
+                        <div class="highlight-box" style="margin-top: 15px;">
+                            <div class="highlight-label">Subtotal Gastos Especiales:</div>
+                            <div class="highlight-value" id="subtotalEspeciales" style="font-size: 16px;">0,00 €</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box primary">
+                        <div class="highlight-label">TOTAL GASTOS MENSUALES:</div>
+                        <div class="highlight-value" id="totalExpensesLabel">0,00 €</div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: RESUMEN Y ANÁLISIS -->
+                <div class="step" id="step4">
+                    <div class="step-header">
+                        <h2 class="step-title">4. Análisis de Viabilidad</h2>
+                        <p class="step-desc">A continuación se muestra el análisis preliminar de su situación
+                            financiera. Estos datos serán revisados por nuestro equipo de especialistas.</p>
+                    </div>
+
+                    <h3 class="section-title" style="margin-top: 30px;">Análisis Patrimonial</h3>
+
+                    <div class="highlight-box success">
+                        <div class="highlight-label">Ingresos Totales Mensuales:</div>
+                        <div class="highlight-value" id="summaryIncome">0,00 €</div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <div class="highlight-label">Gastos Totales Mensuales:</div>
+                        <div class="highlight-value" id="summaryExpenses">0,00 €</div>
+                    </div>
+
+                    <div class="highlight-box primary" style="padding: 25px 20px;">
+                        <div class="highlight-label" style="font-size: 18px; color: var(--primary-color);">Renta
+                            Disponible Real:</div>
+                        <div class="highlight-value large" id="summaryDisposable">0,00 €</div>
+                    </div>
+
+                    <div class="form-row" style="margin-top: 20px;">
+                        <div class="highlight-box" style="margin-top: 0;">
+                            <div>
+                                <div class="highlight-label" style="font-size: 12px;">Créditos Pendientes Acumulados:
+                                </div>
+                                <div class="highlight-value" id="summaryTotalDebt" style="font-size: 18px;">0,00 €</div>
+                            </div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: 0;">
+                            <div>
+                                <div class="highlight-label" style="font-size: 12px;">Carga Mensual Teórica:</div>
+                                <div class="highlight-value" id="summaryDebtLoad" style="font-size: 18px;">0,00 €</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="viabilityStatus" class="status-message">
+                        <!-- Dynamic content via JS -->
+                    </div>
+
+                    <div class="final-message">
+                        <p>Su solicitud está lista para ser registrada en nuestro sistema. Nuestro equipo de
+                            especialistas en Segunda Oportunidad analizará su situación en detalle y se pondrá en
+                            contacto dentro de 48 horas hábiles. Toda la información proporcionada es tratada bajo
+                            estricta confidencialidad.</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-footer">
+                    <button type="button" class="btn btn-secondary" id="btnPrev" style="display: none;">Atrás</button>
+                    <button type="button" class="btn btn-primary" id="btnNext"
+                        style="margin-left: auto;">Siguiente</button>
+                    <button type="submit" class="btn btn-primary" id="btnSubmit"
+                        style="display: none; margin-left: auto;">
+                        Enviar Solicitud de Análisis <span class="spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <footer class="site-footer">
+            <p>Oficina Legal LSO &copy; 2024 - Todos los derechos reservados</p>
+            <p>Tel: +34 900 000 000 | Email: info@oficinalegal-lso.es</p>
+            <p>
+                <a href="#">Aviso Legal</a> |
+                <a href="#">Política de Privacidad</a> |
+                <a href="#">Tratamiento de Datos</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- State Management ---
+            let currentStep = 1;
+            const totalSteps = 4;
+
+            let totals = {
+                debtTotal: 0,
+                debtMonthly: 0,
+                income: 0,
+                expensesVivienda: 0,
+                expensesDiaDia: 0,
+                expensesEspeciales: 0,
+                expensesTotal: 0,
+                disposable: 0
+            };
+
+            // Set Client ID and Date
+            document.getElementById('clientId').value = 'LSO-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('submissionDate').value = new Date().toISOString();
+
+            // --- DOM Elements ---
+            const btnNext = document.getElementById('btnNext');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnSubmit = document.getElementById('btnSubmit');
+            const form = document.getElementById('viabilityForm');
+
+            // Initial setup
+            addCreditorRow(); // Add one empty row by default
+
+            // --- Event Listeners ---
+            btnNext.addEventListener('click', () => {
+                if (validateStep(currentStep)) {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        updateUI();
+                    }
+                }
+            });
+
+            btnPrev.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+
+            document.getElementById('btnAddCreditor').addEventListener('click', addCreditorRow);
+            document.getElementById('btnAddSpecialExpense').addEventListener('click', addSpecialExpenseRow);
+
+            // Calculate inputs on change
+            document.getElementById('step2').addEventListener('input', calculateIncome);
+            document.getElementById('step3').addEventListener('input', calculateExpenses);
+
+            // Form Submit
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Show loading
+                btnSubmit.classList.add('loading');
+                btnSubmit.disabled = true;
+
+                // Collect Data
+                const formData = collectFormData();
+
+                // SIMULATE API CALL
+                setTimeout(() => {
+                    console.log("JSON Ready to send:", JSON.stringify(formData, null, 2));
+
+                    // Show success message
+                    document.getElementById('step4').innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--success-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <h2 style="color: var(--primary-color); margin-bottom: 15px;">Solicitud Enviada Correctamente</h2>
+                        <p style="color: var(--secondary-color); margin-bottom: 20px;">Hemos registrado sus datos bajo el identificador <strong>${formData.metadata.clientId}</strong>.</p>
+                        <p style="color: var(--secondary-color);">Nuestro equipo de analistas revisará su situación de viabilidad y se pondrá en contacto con usted en un plazo máximo de 48 horas hábiles para indicarle los siguientes pasos.</p>
+                    </div>
+                `;
+
+                    // Hide footer buttons
+                    document.querySelector('.form-footer').style.display = 'none';
+                }, 1500);
+            });
+
+            // --- Functions ---
+
+            function updateUI() {
+                // Update steps visibility
+                document.querySelectorAll('.step').forEach((el, index) => {
+                    if (index + 1 === currentStep) {
+                        el.classList.add('active');
+                    } else {
+                        el.classList.remove('active');
+                    }
+                });
+
+                // Update Progress bar
+                document.getElementById('currentStepText').textContent = currentStep;
+                document.getElementById('progressBar').style.width = `${(currentStep / totalSteps) * 100}%`;
+
+                // Update Buttons
+                btnPrev.style.display = currentStep > 1 ? 'inline-block' : 'none';
+
+                if (currentStep === totalSteps) {
+                    btnNext.style.display = 'none';
+                    btnSubmit.style.display = 'inline-flex';
+                    prepareSummary();
+                } else {
+                    btnNext.style.display = 'inline-block';
+                    btnSubmit.style.display = 'none';
+                }
+            }
+
+            function validateStep(step) {
+                let isValid = true;
+                const currentStepEl = document.getElementById(`step${step}`);
+
+                // Basic HTML5 validation + custom visual cues
+                const requiredInputs = currentStepEl.querySelectorAll('input[required], select[required]');
+
+                requiredInputs.forEach(input => {
+                    const formGroup = input.closest('.form-group') || input.closest('td');
+                    if (!input.value.trim() || Number(input.value) < 0) {
+                        isValid = false;
+                        formGroup.classList.add('has-error');
+                    } else {
+                        formGroup.classList.remove('has-error');
+                    }
+                });
+
+                // Specific validations
+                if (step === 1) {
+                    // Check if at least one row has valid data
+                    const rows = document.querySelectorAll('#creditorsBody tr');
+                    let hasValidRow = false;
+                    rows.forEach(row => {
+                        const select = row.querySelector('.creditor-type');
+                        const amount = row.querySelector('.creditor-amount');
+                        if (select.value && amount.value && Number(amount.value) > 0) {
+                            hasValidRow = true;
+                        }
+                    });
+
+                    if (!hasValidRow && rows.length > 0) {
+                        alert('Por favor, introduzca al menos un crédito pendiente válido.');
+                        isValid = false;
+                    }
+                }
+
+                return isValid;
+            }
+
+            // --- Creditors Logic ---
+            function addCreditorRow() {
+                const tbody = document.getElementById('creditorsBody');
+                const rowId = 'creditor_' + Date.now();
+                const tr = document.createElement('tr');
+
+                tr.innerHTML = `
+                <td data-label="Acreedor / Tipo">
+                    <select class="creditor-type" required>
+                        <option value="">Seleccione...</option>
+                        <option value="AEAT">Hacienda (AEAT)</option>
+                        <option value="TGSS">Seguridad Social (TGSS)</option>
+                        <option value="Ayuntamiento">Ayuntamiento</option>
+                        <option value="Hipoteca">Banco (Hipoteca)</option>
+                        <option value="Prestamo">Financiera (Préstamo o Tarjeta)</option>
+                        <option value="Microcredito">Microcrédito</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <div class="error-message">Requerido</div>
+                </td>
+                <td data-label="Saldo Pendiente">
+                    <div class="input-group currency">
+                        <input type="number" class="creditor-amount" min="0" step="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="error-message">Requerido</div>
+                </td>
+                <td data-label="Cuota Mensual">
+                    <div class="input-group currency">
+                        <input type="number" class="creditor-fee" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                </td>
+                <td data-label="¿Reclamación/Embargo?">
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="embargo_${rowId}" value="Si"> Sí</label>
+                        <label class="radio-label"><input type="radio" name="embargo_${rowId}" value="No" checked> No</label>
+                    </div>
+                </td>
+                <td data-label="Titularidad">
+                    <select class="creditor-titular">
+                        <option value="Solo yo">Solo yo</option>
+                        <option value="Conjunta">Conjunta</option>
+                    </select>
+                </td>
+                <td>
+                    <button type="button" class="btn-remove" onclick="removeCreditorRow(this)" title="Eliminar fila">&times;</button>
+                </td>
+            `;
+
+                tbody.appendChild(tr);
+
+                // Attach calculation listeners to new inputs
+                tr.querySelector('.creditor-amount').addEventListener('input', calculateDebts);
+                tr.querySelector('.creditor-fee').addEventListener('input', calculateDebts);
+            }
+
+            window.removeCreditorRow = function (btn) {
+                const row = btn.closest('tr');
+                row.remove();
+                calculateDebts();
+            }
+
+            function calculateDebts() {
+                let totalAmount = 0;
+                let totalFee = 0;
+
+                document.querySelectorAll('#creditorsBody tr').forEach(row => {
+                    const amount = parseFloat(row.querySelector('.creditor-amount').value) || 0;
+                    const fee = parseFloat(row.querySelector('.creditor-fee').value) || 0;
+                    totalAmount += amount;
+                    totalFee += fee;
+                });
+
+                totals.debtTotal = totalAmount;
+                totals.debtMonthly = totalFee;
+
+                document.getElementById('totalDebtLabel').textContent = formatCurrency(totalAmount);
+            }
+
+            // --- Income Logic ---
+            function calculateIncome() {
+                const p1 = parseFloat(document.getElementById('ingresoPrincipal').value) || 0;
+                const p2 = parseFloat(document.getElementById('ingresoSecundario').value) || 0;
+                const p3 = parseFloat(document.getElementById('ingresoPensiones').value) || 0;
+                const p4 = parseFloat(document.getElementById('ingresoOtros').value) || 0;
+
+                totals.income = p1 + p2 + p3 + p4;
+                document.getElementById('totalIncomeLabel').textContent = formatCurrency(totals.income);
+            }
+
+            // --- Expenses Logic ---
+            function calculateExpenses() {
+                // A. Vivienda
+                const a1 = parseFloat(document.getElementById('gastoAlquiler').value) || 0;
+                const a2 = parseFloat(document.getElementById('gastoViviendaFijos').value) || 0;
+                totals.expensesVivienda = a1 + a2;
+                document.getElementById('subtotalVivienda').textContent = formatCurrency(totals.expensesVivienda);
+
+                // B. Suministros
+                const b = parseFloat(document.getElementById('gastoSuministros').value) || 0;
+
+                // C. Día a Día
+                const c1 = parseFloat(document.getElementById('gastoManutencion').value) || 0;
+                const c2 = parseFloat(document.getElementById('gastoEducacion').value) || 0;
+                totals.expensesDiaDia = c1 + c2;
+                document.getElementById('subtotalDiaDia').textContent = formatCurrency(totals.expensesDiaDia);
+
+                // D. Transporte
+                const d = parseFloat(document.getElementById('gastoTransporte').value) || 0;
+
+                // E. Especiales
+                let e = 0;
+                document.querySelectorAll('.special-expense-amount').forEach(input => {
+                    e += parseFloat(input.value) || 0;
+                });
+                totals.expensesEspeciales = e;
+                document.getElementById('subtotalEspeciales').textContent = formatCurrency(e);
+
+                totals.expensesTotal = totals.expensesVivienda + b + totals.expensesDiaDia + d + e;
+                document.getElementById('totalExpensesLabel').textContent = formatCurrency(totals.expensesTotal);
+            }
+
+            function addSpecialExpenseRow() {
+                const table = document.getElementById('specialExpensesTable');
+                table.style.display = 'table';
+
+                const tbody = document.getElementById('specialExpensesBody');
+                const tr = document.createElement('tr');
+
+                tr.innerHTML = `
+                <td data-label="Descripción">
+                    <input type="text" class="special-expense-desc" placeholder="Ej. Préstamo familiar" required>
+                </td>
+                <td data-label="Importe Mensual">
+                    <div class="input-group currency">
+                        <input type="number" class="special-expense-amount" min="0" step="0.01" required placeholder="0.00">
+                    </div>
+                </td>
+                <td>
+                    <button type="button" class="btn-remove" onclick="removeSpecialExpenseRow(this)" title="Eliminar">&times;</button>
+                </td>
+            `;
+
+                tbody.appendChild(tr);
+
+                tr.querySelector('.special-expense-amount').addEventListener('input', calculateExpenses);
+            }
+
+            window.removeSpecialExpenseRow = function (btn) {
+                const row = btn.closest('tr');
+                const tbody = row.parentElement;
+                row.remove();
+
+                if (tbody.children.length === 0) {
+                    document.getElementById('specialExpensesTable').style.display = 'none';
+                }
+
+                calculateExpenses();
+            }
+
+            // --- Summary & Logic ---
+            function prepareSummary() {
+                totals.disposable = totals.income - totals.expensesTotal;
+
+                document.getElementById('summaryIncome').textContent = formatCurrency(totals.income);
+                document.getElementById('summaryExpenses').textContent = formatCurrency(totals.expensesTotal);
+                document.getElementById('summaryDisposable').textContent = formatCurrency(totals.disposable);
+
+                document.getElementById('summaryTotalDebt').textContent = formatCurrency(totals.debtTotal);
+                document.getElementById('summaryDebtLoad').textContent = formatCurrency(totals.debtMonthly);
+
+                const statusEl = document.getElementById('viabilityStatus');
+
+                if (totals.disposable > 0) {
+                    statusEl.className = 'status-message success';
+                    statusEl.innerHTML = `
+                    <div class="status-icon">✓</div>
+                    <div><strong>Perfil apto para análisis de viabilidad.</strong> Existe margen operativo de ${formatCurrency(totals.disposable)}/mes para proponer un plan de pagos o proceder a la exoneración parcial/total.</div>
+                `;
+                } else if (totals.disposable < 0) {
+                    statusEl.className = 'status-message warning';
+                    statusEl.innerHTML = `
+                    <div class="status-icon">⚠</div>
+                    <div><strong>Situación de insolvencia clara.</strong> Candidato prioritario para procedimiento de Segunda Oportunidad por falta de liquidez severa.</div>
+                `;
+                } else {
+                    statusEl.className = 'status-message warning';
+                    statusEl.innerHTML = `
+                    <div class="status-icon">⚠</div>
+                    <div><strong>Equilibrio presupuestario.</strong> Necesita análisis especializado para determinar la estrategia legal más adecuada.</div>
+                `;
+                }
+            }
+
+            // --- Utilities ---
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value);
+            }
+
+            function collectFormData() {
+                // Collect metadata
+                const data = {
+                    metadata: {
+                        clientId: document.getElementById('clientId').value,
+                        submissionDate: document.getElementById('submissionDate').value
+                    },
+                    creditors: [],
+                    income: {
+                        principal: parseFloat(document.getElementById('ingresoPrincipal').value) || 0,
+                        secundario: parseFloat(document.getElementById('ingresoSecundario').value) || 0,
+                        pensiones: parseFloat(document.getElementById('ingresoPensiones').value) || 0,
+                        otros: parseFloat(document.getElementById('ingresoOtros').value) || 0,
+                        total: totals.income
+                    },
+                    expenses: {
+                        vivienda: {
+                            alquilerHipoteca: parseFloat(document.getElementById('gastoAlquiler').value) || 0,
+                            fijos: parseFloat(document.getElementById('gastoViviendaFijos').value) || 0
+                        },
+                        suministros: parseFloat(document.getElementById('gastoSuministros').value) || 0,
+                        diaAdia: {
+                            manutencion: parseFloat(document.getElementById('gastoManutencion').value) || 0,
+                            educacion: parseFloat(document.getElementById('gastoEducacion').value) || 0
+                        },
+                        transporte: parseFloat(document.getElementById('gastoTransporte').value) || 0,
+                        especiales: [],
+                        total: totals.expensesTotal
+                    },
+                    analysis: {
+                        rentaDisponible: totals.disposable,
+                        deudaTotal: totals.debtTotal,
+                        cargaMensualTeorica: totals.debtMonthly
+                    }
+                };
+
+                // Collect Creditors
+                document.querySelectorAll('#creditorsBody tr').forEach(row => {
+                    const typeEl = row.querySelector('.creditor-type');
+                    if (typeEl && typeEl.value) {
+                        // find radio group name
+                        const radios = row.querySelectorAll('input[type="radio"]');
+                        let embargoVal = "No";
+                        radios.forEach(r => { if (r.checked) embargoVal = r.value; });
+
+                        data.creditors.push({
+                            tipo: typeEl.value,
+                            saldo: parseFloat(row.querySelector('.creditor-amount').value) || 0,
+                            cuota: parseFloat(row.querySelector('.creditor-fee').value) || 0,
+                            embargo: embargoVal,
+                            titularidad: row.querySelector('.creditor-titular').value
+                        });
+                    }
+                });
+
+                // Collect Special Expenses
+                document.querySelectorAll('#specialExpensesBody tr').forEach(row => {
+                    const descEl = row.querySelector('.special-expense-desc');
+                    if (descEl && descEl.value) {
+                        data.expenses.especiales.push({
+                            descripcion: descEl.value,
+                            importe: parseFloat(row.querySelector('.special-expense-amount').value) || 0
+                        });
+                    }
+                });
+
+                return data;
+            }
+        });
+    </script>
+</body>
+
+</html>
